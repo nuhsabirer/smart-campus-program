@@ -1,0 +1,195 @@
+{
+  "contract_name": "P3_Status_Reporter_Interface",
+  "contract_version": "1.0.0",
+  "project": "P3_Status_Reporter",
+  "upstream_producers": ["P1_Sensor_Validator", "P2_Assurance_Engine"],
+  "input_contract": {
+    "name": "p3_report_input",
+    "version": "1.0.0",
+    "type": "object",
+    "required": [
+      "contract_version",
+      "evaluation_time",
+      "max_evidence_age_seconds",
+      "p1_records",
+      "p2_records"
+    ],
+    "properties": {
+      "contract_version": { "type": "string", "const": "1.0.0" },
+      "evaluation_time": { "type": "string", "format": "date-time" },
+      "max_evidence_age_seconds": { "type": "integer", "minimum": 1 },
+      "p1_records": {
+        "type": "array",
+        "items_contract_ref": "P1_Sensor_Validator_Interface#/output_contract"
+      },
+      "p2_records": {
+        "type": "array",
+        "items_contract_ref": "P2_Assurance_Engine_Interface#/output_contract"
+      }
+    }
+  },
+  "output_contract": {
+    "name": "p3_status_report",
+    "version": "1.0.0",
+    "type": "object",
+    "required": [
+      "contract_version",
+      "report_id",
+      "policy_version",
+      "generated_at",
+      "overall_rag_status",
+      "summary_counts",
+      "flags",
+      "policy_reason"
+    ],
+    "properties": {
+      "contract_version": { "type": "string", "const": "1.0.0" },
+      "report_id": { "type": "string", "minLength": 1 },
+      "policy_version": { "type": "string", "const": "P3-POLICY-1.0" },
+      "generated_at": { "type": "string", "format": "date-time" },
+      "overall_rag_status": {
+        "type": "string",
+        "enum": ["GREEN", "AMBER", "RED", "UNKNOWN"]
+      },
+      "summary_counts": {
+        "type": "object",
+        "required": [
+          "p1_total",
+          "p1_pass",
+          "p1_fail",
+          "p1_unknown",
+          "p2_total",
+          "p2_pass",
+          "p2_fail",
+          "p2_unknown",
+          "missing_flags",
+          "inconsistent_flags",
+          "stale_flags"
+        ]
+      },
+      "flags": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["flag_type", "record_id", "detail"],
+          "properties": {
+            "flag_type": {
+              "type": "string",
+              "enum": [
+                "MALFORMED_RECORD",
+                "MISSING_EVIDENCE",
+                "INCONSISTENT_EVIDENCE",
+                "STALE_EVIDENCE"
+              ]
+            },
+            "record_id": { "type": ["string", "null"] },
+            "detail": { "type": "string", "minLength": 1 }
+          }
+        }
+      },
+      "policy_reason": { "type": "string", "minLength": 1 }
+    }
+  },
+  "examples": {
+    "positive_green": {
+      "contract_version": "1.0.0",
+      "report_id": "p3-rpt-001",
+      "policy_version": "P3-POLICY-1.0",
+      "generated_at": "2026-12-01T13:02:00+03:00",
+      "overall_rag_status": "GREEN",
+      "summary_counts": {
+        "p1_total": 1,
+        "p1_pass": 1,
+        "p1_fail": 0,
+        "p1_unknown": 0,
+        "p2_total": 1,
+        "p2_pass": 1,
+        "p2_fail": 0,
+        "p2_unknown": 0,
+        "missing_flags": 0,
+        "inconsistent_flags": 0,
+        "stale_flags": 0
+      },
+      "flags": [],
+      "policy_reason": "All P1 and P2 records are PASS with complete, consistent, and fresh evidence."
+    },
+    "degraded_amber": {
+      "contract_version": "1.0.0",
+      "report_id": "p3-rpt-002",
+      "policy_version": "P3-POLICY-1.0",
+      "generated_at": "2026-12-01T15:02:00+03:00",
+      "overall_rag_status": "AMBER",
+      "summary_counts": {
+        "p1_total": 1,
+        "p1_pass": 1,
+        "p1_fail": 0,
+        "p1_unknown": 0,
+        "p2_total": 1,
+        "p2_pass": 1,
+        "p2_fail": 0,
+        "p2_unknown": 0,
+        "missing_flags": 0,
+        "inconsistent_flags": 0,
+        "stale_flags": 1
+      },
+      "flags": [
+        {
+          "flag_type": "STALE_EVIDENCE",
+          "record_id": "p2-asr-001",
+          "detail": "Evidence age 7320s exceeds max_evidence_age_seconds 3600s."
+        }
+      ],
+      "policy_reason": "All records PASS and are consistent, but stale evidence triggers AMBER."
+    },
+    "negative_red": {
+      "contract_version": "1.0.0",
+      "report_id": "p3-rpt-003",
+      "policy_version": "P3-POLICY-1.0",
+      "generated_at": "2026-12-01T13:02:00+03:00",
+      "overall_rag_status": "RED",
+      "summary_counts": {
+        "p1_total": 1,
+        "p1_pass": 0,
+        "p1_fail": 1,
+        "p1_unknown": 0,
+        "p2_total": 1,
+        "p2_pass": 0,
+        "p2_fail": 1,
+        "p2_unknown": 0,
+        "missing_flags": 0,
+        "inconsistent_flags": 0,
+        "stale_flags": 0
+      },
+      "flags": [],
+      "policy_reason": "Upstream P1/P2 FAIL status present; policy requires RED."
+    },
+    "unknown": {
+      "contract_version": "1.0.0",
+      "report_id": "p3-rpt-004",
+      "policy_version": "P3-POLICY-1.0",
+      "generated_at": "2026-12-01T13:02:00+03:00",
+      "overall_rag_status": "UNKNOWN",
+      "summary_counts": {
+        "p1_total": 1,
+        "p1_pass": 1,
+        "p1_fail": 0,
+        "p1_unknown": 0,
+        "p2_total": 1,
+        "p2_pass": 0,
+        "p2_fail": 0,
+        "p2_unknown": 1,
+        "missing_flags": 1,
+        "inconsistent_flags": 0,
+        "stale_flags": 0
+      },
+      "flags": [
+        {
+          "flag_type": "MISSING_EVIDENCE",
+          "record_id": "p2-asr-003",
+          "detail": "P2 record p2-asr-003 has empty evidence_ids."
+        }
+      ],
+      "policy_reason": "No FAIL or inconsistency, but missing evidence / UNKNOWN record triggers UNKNOWN."
+    }
+  }
+}

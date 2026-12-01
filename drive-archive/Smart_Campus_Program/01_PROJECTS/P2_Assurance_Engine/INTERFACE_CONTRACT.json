@@ -1,0 +1,119 @@
+{
+  "contract_name": "P2_Assurance_Engine_Interface",
+  "contract_version": "1.0.0",
+  "project": "P2_Assurance_Engine",
+  "upstream_producer": "P1_Sensor_Validator",
+  "downstream_consumer": "P3_Status_Reporter",
+  "input_contract": {
+    "name": "p2_assurance_input",
+    "version": "1.0.0",
+    "type": "object",
+    "required": ["p1_result"],
+    "properties": {
+      "p1_result": {
+        "contract_ref": "P1_Sensor_Validator_Interface#/output_contract",
+        "version": "1.0.0",
+        "description": "Validation result produced by P1_Sensor_Validator."
+      },
+      "provenance": {
+        "type": ["object", "null"],
+        "description": "Source and evidence identifiers; absence triggers UNKNOWN (never PASS).",
+        "properties": {
+          "source_id": { "type": ["string", "null"] },
+          "evidence_ids": {
+            "type": ["array", "null"],
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "evidence_timestamp": { "type": ["string", "null"], "format": "date-time" }
+        }
+      }
+    }
+  },
+  "output_contract": {
+    "name": "p2_assurance_record",
+    "version": "1.0.0",
+    "type": "object",
+    "required": [
+      "contract_version",
+      "assurance_id",
+      "p1_record_id",
+      "sensor_id",
+      "p1_status",
+      "source_id",
+      "evidence_ids",
+      "evidence_timestamp",
+      "status",
+      "reason_code",
+      "reason",
+      "evaluated_at"
+    ],
+    "properties": {
+      "contract_version": { "type": "string", "const": "1.0.0" },
+      "assurance_id": { "type": "string", "minLength": 1 },
+      "p1_record_id": { "type": ["string", "null"] },
+      "sensor_id": { "type": ["string", "null"] },
+      "p1_status": { "type": ["string", "null"], "enum": ["PASS", "FAIL", "UNKNOWN", null] },
+      "source_id": { "type": ["string", "null"] },
+      "evidence_ids": { "type": "array", "items": { "type": "string" } },
+      "evidence_timestamp": { "type": ["string", "null"], "format": "date-time" },
+      "status": { "type": "string", "enum": ["PASS", "FAIL", "UNKNOWN"] },
+      "reason_code": {
+        "type": "string",
+        "enum": [
+          "ASSURANCE_LINKED_PASS",
+          "MALFORMED_P1_RESULT",
+          "MALFORMED_PROVENANCE",
+          "UPSTREAM_P1_FAIL",
+          "MISSING_EVIDENCE",
+          "UPSTREAM_P1_UNKNOWN"
+        ]
+      },
+      "reason": { "type": "string", "minLength": 1 },
+      "evaluated_at": { "type": "string", "format": "date-time" }
+    }
+  },
+  "examples": {
+    "positive": {
+      "contract_version": "1.0.0",
+      "assurance_id": "p2-asr-001",
+      "p1_record_id": "p1-rec-001",
+      "sensor_id": "TEMP-A-101",
+      "p1_status": "PASS",
+      "source_id": "campus-bldg-a-gw-01",
+      "evidence_ids": ["EV-101"],
+      "evidence_timestamp": "2026-12-01T13:00:00+03:00",
+      "status": "PASS",
+      "reason_code": "ASSURANCE_LINKED_PASS",
+      "reason": "P1 result p1-rec-001 (PASS) linked to source_id campus-bldg-a-gw-01 with evidence_ids ['EV-101'].",
+      "evaluated_at": "2026-12-01T13:01:00+03:00"
+    },
+    "negative": {
+      "contract_version": "1.0.0",
+      "assurance_id": "p2-asr-002",
+      "p1_record_id": "p1-rec-002",
+      "sensor_id": "TEMP-A-101",
+      "p1_status": "FAIL",
+      "source_id": "campus-bldg-a-gw-01",
+      "evidence_ids": ["EV-102"],
+      "evidence_timestamp": "2026-12-01T13:00:01+03:00",
+      "status": "FAIL",
+      "reason_code": "UPSTREAM_P1_FAIL",
+      "reason": "Upstream P1 result p1-rec-002 has status FAIL (OUT_OF_RANGE).",
+      "evaluated_at": "2026-12-01T13:01:01+03:00"
+    },
+    "unknown": {
+      "contract_version": "1.0.0",
+      "assurance_id": "p2-asr-003",
+      "p1_record_id": "p1-rec-001",
+      "sensor_id": "TEMP-A-101",
+      "p1_status": "PASS",
+      "source_id": "campus-bldg-a-gw-01",
+      "evidence_ids": [],
+      "evidence_timestamp": null,
+      "status": "UNKNOWN",
+      "reason_code": "MISSING_EVIDENCE",
+      "reason": "Missing evidence_ids; cannot assign PASS without supporting evidence.",
+      "evaluated_at": "2026-12-01T13:01:02+03:00"
+    }
+  }
+}

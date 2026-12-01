@@ -1,0 +1,62 @@
+{
+  "bundle_name": "Smart_Campus_Program_Integration_Contracts",
+  "contract_version": "1.0.0",
+  "adr_reference": "ADR-001",
+  "pipeline_order": [
+    "P1_Sensor_Validator",
+    "P2_Assurance_Engine",
+    "P3_Status_Reporter"
+  ],
+  "shared_enums": {
+    "stage_status": ["PASS", "FAIL", "UNKNOWN"],
+    "rag_status": ["GREEN", "AMBER", "RED", "UNKNOWN"],
+    "p3_flag_types": [
+      "MALFORMED_RECORD",
+      "MISSING_EVIDENCE",
+      "INCONSISTENT_EVIDENCE",
+      "STALE_EVIDENCE"
+    ]
+  },
+  "stage_handoffs": {
+    "P1_to_P2": {
+      "producer": "P1_Sensor_Validator",
+      "producer_contract": "../01_PROJECTS/P1_Sensor_Validator/INTERFACE_CONTRACT.json#/output_contract",
+      "consumer": "P2_Assurance_Engine",
+      "consumer_contract": "../01_PROJECTS/P2_Assurance_Engine/INTERFACE_CONTRACT.json#/input_contract/properties/p1_result",
+      "schema_name": "p1_validation_result",
+      "version": "1.0.0",
+      "required_fields": [
+        "contract_version",
+        "record_id",
+        "sensor_id",
+        "temperature",
+        "unit",
+        "status",
+        "reason_code",
+        "reason",
+        "evaluated_at"
+      ]
+    },
+    "P1_and_P2_to_P3": {
+      "producers": ["P1_Sensor_Validator", "P2_Assurance_Engine"],
+      "consumer": "P3_Status_Reporter",
+      "consumer_contract": "../01_PROJECTS/P3_Status_Reporter/INTERFACE_CONTRACT.json#/input_contract",
+      "p1_schema_name": "p1_validation_result",
+      "p2_schema_name": "p2_assurance_record",
+      "version": "1.0.0",
+      "join_key": {
+        "p1_field": "record_id",
+        "p2_field": "p1_record_id"
+      },
+      "cross_check_fields": [
+        { "p1_field": "sensor_id", "p2_field": "sensor_id" },
+        { "p1_field": "status", "p2_field": "p1_status" }
+      ]
+    }
+  },
+  "policy_precedence": {
+    "P1": ["FAIL", "UNKNOWN", "PASS"],
+    "P2": ["FAIL", "UNKNOWN", "PASS"],
+    "P3": ["RED", "UNKNOWN", "AMBER", "GREEN"]
+  }
+}

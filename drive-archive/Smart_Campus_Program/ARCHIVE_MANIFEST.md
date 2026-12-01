@@ -1,0 +1,37 @@
+# Archive Manifest — Smart Campus Program
+
+- **Archive Root:** `drive-archive/Smart_Campus_Program/`
+- **Digest Command:** `find drive-archive/Smart_Campus_Program -type f -exec sha256sum {} +`
+- **Size Command:** `find drive-archive/Smart_Campus_Program -type f -exec stat -c "%s %n" {} +`
+- **Drive Archive Status:** **`UNKNOWN`** — `MCP not configured – using lab fallback: local archive + manual Drive upload` (Drive IDs are `UNKNOWN`; manual upload, not MCP-verified).
+
+| # | Local Path | Size (Bytes) | SHA-256 | Related Requirement IDs | Drive ID |
+|---|---|---|---|---|---|
+| 1 | `drive-archive/Smart_Campus_Program/00_PROGRAM_MANAGEMENT/PROGRAM_MASTER_PLAN.md` | 4708 | `c1b3302550e25a1355091f0ccc85abdf05f05033c375244938da6e131060c25c` | `P1-REQ-001..003`, `P2-REQ-001..003`, `P3-REQ-001..003` | `UNKNOWN` (manual upload, not MCP-verified) |
+| 2 | `drive-archive/Smart_Campus_Program/00_PROGRAM_MANAGEMENT/PROGRAM_WBS.md` | 4719 | `e650382488e10ad1b5ac5fa03d134cd6c56b9039a2359119f5769e012ce1d357` | `P1-REQ-001..003`, `P2-REQ-001..003`, `P3-REQ-001..003` | `UNKNOWN` (manual upload, not MCP-verified) |
+| 3 | `drive-archive/Smart_Campus_Program/00_PROGRAM_MANAGEMENT/DEPENDENCY_REGISTER.md` | 1698 | `979644164877cbbf793c5e17e3caa44f3ddf0780479e35e11b635b669dad3efc` | `P1-REQ-003`, `P2-REQ-001`, `P3-REQ-001`, `P3-REQ-002` | `UNKNOWN` (manual upload, not MCP-verified) |
+| 4 | `drive-archive/Smart_Campus_Program/00_PROGRAM_MANAGEMENT/RISK_REGISTER.md` | 2642 | `4d5642b8bb54cd6e331cc1d06d8f49696c3ce53511a2d43b539cd58111848783` | `P1-REQ-001..002`, `P2-REQ-003`, `P3-REQ-002..003` | `UNKNOWN` (manual upload, not MCP-verified) |
+| 5 | `drive-archive/Smart_Campus_Program/00_PROGRAM_MANAGEMENT/DECISION_LOG.md` | 3263 | `6a038a03bfa2ef85f4186f0b04d4ddbc7ed4a8c708b3e8c22bc533060dd1d497` | `P1-REQ-001..003`, `P2-REQ-001..003`, `P3-REQ-001..003` | `UNKNOWN` (manual upload, not MCP-verified) |
+| 6 | `drive-archive/Smart_Campus_Program/01_PROJECTS/P1_Sensor_Validator/REQUIREMENTS.md` | 6039 | `9f127c76d8cf1ffc9b9526acda8eed98f2d3e2e7462656c1b9c8a6b247d6ca83` | `P1-REQ-001`, `P1-REQ-002`, `P1-REQ-003` | `UNKNOWN` (manual upload, not MCP-verified) |
+| 7 | `drive-archive/Smart_Campus_Program/01_PROJECTS/P1_Sensor_Validator/HLD.md` | 2280 | `ba99bc91ba28e6894ad59e08b5859f6d9046a614ecb9e688bc2b849d04d720e4` | `P1-REQ-001`, `P1-REQ-002`, `P1-REQ-003` | `UNKNOWN` (manual upload, not MCP-verified) |
+| 8 | `drive-archive/Smart_Campus_Program/01_PROJECTS/P1_Sensor_Validator/LLD.md` | 4705 | `d8eb96bdcdd26594ce1efce99cefc9a179078143fb63e83e7725a79eab88fccd` | `P1-REQ-001`, `P1-REQ-002`, `P1-REQ-003` | `UNKNOWN` (manual upload, not MCP-verified) |
+| 9 | `drive-archive/Smart_Campus_Program/01_PROJECTS/P1_Sensor_Validator/INTERFACE_CONTRACT.json` | 3107 | `5bf231bbe5147ec0de62218811627bdd6d3e8f44e0598e4d78f75f1c17a86d36` | `P1-REQ-001`, `P1-REQ-002`, `P1-REQ-003` | `UNKNOWN` (manual upload, not MCP-verified) |
+| 10 | `drive-archive/Smart_Campus_Program/01_PROJECTS/P1_Sensor_Validator/TRACEABILITY.md` | 1851 | `9f499b61717091f756a567ebfdddfd680231c80e1d9b2dbc007fc61beb82d49b` | `P1-REQ-001`, `P1-REQ-002`, `P1-REQ-003` | `UNKNOWN` (manual upload, not MCP-verified) |
+| 11 | `drive-archive/Smart_Campus_Program/01_PROJECTS/P2_Assurance_Engine/REQUIREMENTS.md` | 5784 | `4144829f9fa5e5bf163241d5bcc503e60f63852b5078ce5b6196cb6a3cfb3168` | `P2-REQ-001`, `P2-REQ-002`, `P2-REQ-003` | `UNKNOWN` (manual upload, not MCP-verified) |
+| 12 | `drive-archive/Smart_Campus_Program/01_PROJECTS/P2_Assurance_Engine/HLD.md` | 2467 | `b74d67f4235d3b3dde30f241def8c517e3de84569f9b787797066d7adcb35a21` | `P2-REQ-001`, `P2-REQ-002`, `P2-REQ-003` | `UNKNOWN` (manual upload, not MCP-verified) |
+| 13 | `drive-archive/Smart_Campus_Program/01_PROJECTS/P2_Assurance_Engine/LLD.md` | 4622 | `35fce7aeea5828a6bb63bf4c7e43bec9e86ca7a1cfb02495e6ace4c20ff74017` | `P2-REQ-001`, `P2-REQ-002`, `P2-REQ-003` | `UNKNOWN` (manual upload, not MCP-verified) |
+| 14 | `drive-archive/Smart_Campus_Program/01_PROJECTS/P2_Assurance_Engine/INTERFACE_CONTRACT.json` | 4086 | `5863dddea6666b01e97fc2d36de2e6f9fd39032d4da84df15f6df8a06541f9dc` | `P2-REQ-001`, `P2-REQ-002`, `P2-REQ-003` | `UNKNOWN` (manual upload, not MCP-verified) |
+| 15 | `drive-archive/Smart_Campus_Program/01_PROJECTS/P2_Assurance_Engine/TRACEABILITY.md` | 1751 | `1a94731cd145059d2d2872dc659b25e2b836106fd6424c4014f1439d8f5fba0e` | `P2-REQ-001`, `P2-REQ-002`, `P2-REQ-003` | `UNKNOWN` (manual upload, not MCP-verified) |
+| 16 | `drive-archive/Smart_Campus_Program/01_PROJECTS/P3_Status_Reporter/REQUIREMENTS.md` | 6618 | `e6888edadce47edc7e335e26e1f1fb0ce30ea6abf7f25384296006868606a0db` | `P3-REQ-001`, `P3-REQ-002`, `P3-REQ-003` | `UNKNOWN` (manual upload, not MCP-verified) |
+| 17 | `drive-archive/Smart_Campus_Program/01_PROJECTS/P3_Status_Reporter/HLD.md` | 2328 | `b5cc2bba7e5576a7fd625c906f88ab879ea266d167bcbec631c89bbc55ebe650` | `P3-REQ-001`, `P3-REQ-002`, `P3-REQ-003` | `UNKNOWN` (manual upload, not MCP-verified) |
+| 18 | `drive-archive/Smart_Campus_Program/01_PROJECTS/P3_Status_Reporter/LLD.md` | 4913 | `93fe79ba792c8d0ca5dff72ca9418618550e638ec33d1d649b3e8ab1f96705bf` | `P3-REQ-001`, `P3-REQ-002`, `P3-REQ-003` | `UNKNOWN` (manual upload, not MCP-verified) |
+| 19 | `drive-archive/Smart_Campus_Program/01_PROJECTS/P3_Status_Reporter/INTERFACE_CONTRACT.json` | 5626 | `53ff92c9b4cd51fffc3eb6089e5a6e0c2ab6d0e7a5fd35a4f19f8a4c0f8149bb` | `P3-REQ-001`, `P3-REQ-002`, `P3-REQ-003` | `UNKNOWN` (manual upload, not MCP-verified) |
+| 20 | `drive-archive/Smart_Campus_Program/01_PROJECTS/P3_Status_Reporter/TRACEABILITY.md` | 1705 | `9cca18ea9b105e7ed28d0a0c4e35ad5176cf2e30df1f74d6f0b98cc61a7da88d` | `P3-REQ-001`, `P3-REQ-002`, `P3-REQ-003` | `UNKNOWN` (manual upload, not MCP-verified) |
+| 21 | `drive-archive/Smart_Campus_Program/02_SHARED_ARCHITECTURE/SYSTEM_ARCHITECTURE.md` | 2454 | `58f0d77ee064f6a01b9acf8a3ae7ad00087dfa2ef23491231b159e41d1f91123` | `P1-REQ-001..003`, `P2-REQ-001..003`, `P3-REQ-001..003` | `UNKNOWN` (manual upload, not MCP-verified) |
+| 22 | `drive-archive/Smart_Campus_Program/02_SHARED_ARCHITECTURE/INTEGRATION_CONTRACTS.json` | 1934 | `1fda854c24e419e51ff9e627eecc192063088346b2512e051397a5e8e23d1656` | `P1-REQ-001`, `P1-REQ-003`, `P2-REQ-001..003`, `P3-REQ-001..003` | `UNKNOWN` (manual upload, not MCP-verified) |
+| 23 | `drive-archive/Smart_Campus_Program/02_SHARED_ARCHITECTURE/ADR-001.md` | 3197 | `107687b7ccc85ce4eaa68869230600789d7bcae01289cbb12f1e6b4f99510f82` | `P1-REQ-001`, `P1-REQ-003`, `P2-REQ-001`, `P3-REQ-001` | `UNKNOWN` (manual upload, not MCP-verified) |
+| 24 | `drive-archive/Smart_Campus_Program/03_ASSURANCE/EVIDENCE_REGISTER.md` | 894 | `fc351c0cb0945c9d7e780ed87d822f12bfa5e16af45c56ea85523344d356719c` | `P1-REQ-001..003`, `P2-REQ-001..003`, `P3-REQ-001..003` | `UNKNOWN` (manual upload, not MCP-verified) |
+| 25 | `drive-archive/Smart_Campus_Program/03_ASSURANCE/IMPERFECTION_REGISTER.md` | 644 | `e7191627d31d7060417e91dc486827ae78e4621ed4e87f833168293732319a5f` | `P2-REQ-003`, `P3-REQ-002`, `P3-REQ-003` | `UNKNOWN` (manual upload, not MCP-verified) |
+| 26 | `drive-archive/Smart_Campus_Program/04_REPORTS/PROGRAM_STATUS.md` | 1356 | `7664fd8b7e62fee368a4c90cba169a1b12378a3fc44311c95895104dc7c09c17` | `P3-REQ-003` | `UNKNOWN` (manual upload, not MCP-verified) |
+
+*Note: This `ARCHIVE_MANIFEST.md` indexes the 26 program archive artifacts listed above under `drive-archive/Smart_Campus_Program/`. Its own `Drive ID` is likewise `UNKNOWN` (manual upload, not MCP-verified).*
