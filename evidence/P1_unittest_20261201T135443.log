@@ -1,0 +1,19 @@
+Timestamp: 2026-12-01T13:54:43+03:00
+Python Version: Python 3.12.3
+Command: python3 -m unittest projects.P1.tests.test_validator -v
+Exit Code: 0
+
+test_p1_tst_001_negative_malformed_inputs (projects.P1.tests.test_validator.TestP1SensorValidator.test_p1_tst_001_negative_malformed_inputs) ... ok
+test_p1_tst_001_positive_valid_json (projects.P1.tests.test_validator.TestP1SensorValidator.test_p1_tst_001_positive_valid_json) ... ok
+test_p1_tst_001_unknown_missing_or_blank_fields (projects.P1.tests.test_validator.TestP1SensorValidator.test_p1_tst_001_unknown_missing_or_blank_fields) ... ok
+test_p1_tst_002_inclusive_boundaries_pass (projects.P1.tests.test_validator.TestP1SensorValidator.test_p1_tst_002_inclusive_boundaries_pass) ... ok
+test_p1_tst_002_out_of_range_boundaries_fail (projects.P1.tests.test_validator.TestP1SensorValidator.test_p1_tst_002_out_of_range_boundaries_fail) ... ok
+test_p1_tst_002_unsupported_unit_fails (projects.P1.tests.test_validator.TestP1SensorValidator.test_p1_tst_002_unsupported_unit_fails) ... ok
+test_p1_tst_003_build_p1_result_output_schema_keys (projects.P1.tests.test_validator.TestP1SensorValidator.test_p1_tst_003_build_p1_result_output_schema_keys) ... ok
+test_p1_tst_003_end_to_end_pass_fail_unknown (projects.P1.tests.test_validator.TestP1SensorValidator.test_p1_tst_003_end_to_end_pass_fail_unknown) ... ok
+test_p1_tst_003_fail_takes_precedence_over_unknown (projects.P1.tests.test_validator.TestP1SensorValidator.test_p1_tst_003_fail_takes_precedence_over_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.002s
+
+OK
