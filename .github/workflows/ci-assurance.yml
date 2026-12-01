@@ -1,0 +1,27 @@
+name: Smart Campus Assurance CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  unittest-and-integration:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run P1, P2, P3 unit tests and end-to-end integration tests
+        run: |
+          python3 --version
+          python3 -m unittest \
+            projects.P1.tests.test_validator \
+            projects.P2.tests.test_assurance \
+            projects.P3.tests.test_reporter \
+            projects.integration.tests.test_pipeline \
+            -v

@@ -1,0 +1,42 @@
+Timestamp: 2026-12-01T14:10:30+03:00
+Python Version: Python 3.12.3
+Command: python3 -m unittest projects.P1.tests.test_validator projects.P2.tests.test_assurance projects.P3.tests.test_reporter projects.integration.tests.test_pipeline -v
+Exit Code: 0
+Scope: LOCAL PASS (CI workflow not executed remotely yet)
+
+test_p1_tst_001_negative_malformed_inputs (projects.P1.tests.test_validator.TestP1SensorValidator.test_p1_tst_001_negative_malformed_inputs) ... ok
+test_p1_tst_001_positive_valid_json (projects.P1.tests.test_validator.TestP1SensorValidator.test_p1_tst_001_positive_valid_json) ... ok
+test_p1_tst_001_unknown_missing_or_blank_fields (projects.P1.tests.test_validator.TestP1SensorValidator.test_p1_tst_001_unknown_missing_or_blank_fields) ... ok
+test_p1_tst_002_inclusive_boundaries_pass (projects.P1.tests.test_validator.TestP1SensorValidator.test_p1_tst_002_inclusive_boundaries_pass) ... ok
+test_p1_tst_002_out_of_range_boundaries_fail (projects.P1.tests.test_validator.TestP1SensorValidator.test_p1_tst_002_out_of_range_boundaries_fail) ... ok
+test_p1_tst_002_unsupported_unit_fails (projects.P1.tests.test_validator.TestP1SensorValidator.test_p1_tst_002_unsupported_unit_fails) ... ok
+test_p1_tst_003_build_p1_result_output_schema_keys (projects.P1.tests.test_validator.TestP1SensorValidator.test_p1_tst_003_build_p1_result_output_schema_keys) ... ok
+test_p1_tst_003_end_to_end_pass_fail_unknown (projects.P1.tests.test_validator.TestP1SensorValidator.test_p1_tst_003_end_to_end_pass_fail_unknown) ... ok
+test_p1_tst_003_fail_takes_precedence_over_unknown (projects.P1.tests.test_validator.TestP1SensorValidator.test_p1_tst_003_fail_takes_precedence_over_unknown) ... ok
+test_p2_tst_001_boundary_derived_upstream_p1_pass_and_fail (projects.P2.tests.test_assurance.TestP2AssuranceEngine.test_p2_tst_001_boundary_derived_upstream_p1_pass_and_fail) ... ok
+test_p2_tst_001_negative_malformed_p1_results (projects.P2.tests.test_assurance.TestP2AssuranceEngine.test_p2_tst_001_negative_malformed_p1_results) ... ok
+test_p2_tst_001_positive_reads_valid_p1_result (projects.P2.tests.test_assurance.TestP2AssuranceEngine.test_p2_tst_001_positive_reads_valid_p1_result) ... ok
+test_p2_tst_002_negative_malformed_provenance_fails (projects.P2.tests.test_assurance.TestP2AssuranceEngine.test_p2_tst_002_negative_malformed_provenance_fails) ... ok
+test_p2_tst_002_positive_deduplicates_and_links_provenance (projects.P2.tests.test_assurance.TestP2AssuranceEngine.test_p2_tst_002_positive_deduplicates_and_links_provenance) ... ok
+test_p2_tst_003_output_contract_keys (projects.P2.tests.test_assurance.TestP2AssuranceEngine.test_p2_tst_003_output_contract_keys) ... ok
+test_p2_tst_003_unknown_missing_evidence_never_pass (projects.P2.tests.test_assurance.TestP2AssuranceEngine.test_p2_tst_003_unknown_missing_evidence_never_pass) ... ok
+test_p2_tst_003_upstream_p1_fail_beats_missing_evidence (projects.P2.tests.test_assurance.TestP2AssuranceEngine.test_p2_tst_003_upstream_p1_fail_beats_missing_evidence) ... ok
+test_p2_tst_003_upstream_p1_unknown_remains_unknown (projects.P2.tests.test_assurance.TestP2AssuranceEngine.test_p2_tst_003_upstream_p1_unknown_remains_unknown) ... ok
+test_p3_tst_001_negative_malformed_inputs_drive_red (projects.P3.tests.test_reporter.TestP3StatusReporter.test_p3_tst_001_negative_malformed_inputs_drive_red) ... ok
+test_p3_tst_001_positive_ingests_valid_records (projects.P3.tests.test_reporter.TestP3StatusReporter.test_p3_tst_001_positive_ingests_valid_records) ... ok
+test_p3_tst_002_flags_missing_inconsistent_and_stale (projects.P3.tests.test_reporter.TestP3StatusReporter.test_p3_tst_002_flags_missing_inconsistent_and_stale) ... ok
+test_p3_tst_003_amber_when_stale_only (projects.P3.tests.test_reporter.TestP3StatusReporter.test_p3_tst_003_amber_when_stale_only) ... ok
+test_p3_tst_003_green_when_all_pass_consistent_and_fresh (projects.P3.tests.test_reporter.TestP3StatusReporter.test_p3_tst_003_green_when_all_pass_consistent_and_fresh) ... ok
+test_p3_tst_003_output_contract_keys (projects.P3.tests.test_reporter.TestP3StatusReporter.test_p3_tst_003_output_contract_keys) ... ok
+test_p3_tst_003_red_for_boundary_fail_and_precedence_over_unknown_amber (projects.P3.tests.test_reporter.TestP3StatusReporter.test_p3_tst_003_red_for_boundary_fail_and_precedence_over_unknown_amber) ... ok
+test_p3_tst_003_unknown_for_empty_or_missing_evidence_beats_amber (projects.P3.tests.test_reporter.TestP3StatusReporter.test_p3_tst_003_unknown_for_empty_or_missing_evidence_beats_amber) ... ok
+test_all_pass_to_green_with_boundary_temperatures (projects.integration.tests.test_pipeline.TestP1ToP3PipelineIntegration.test_all_pass_to_green_with_boundary_temperatures) ... ok
+test_missing_evidence_to_unknown_never_pass (projects.integration.tests.test_pipeline.TestP1ToP3PipelineIntegration.test_missing_evidence_to_unknown_never_pass) ... ok
+test_missing_field_to_unknown (projects.integration.tests.test_pipeline.TestP1ToP3PipelineIntegration.test_missing_field_to_unknown) ... ok
+test_out_of_range_to_red (projects.integration.tests.test_pipeline.TestP1ToP3PipelineIntegration.test_out_of_range_to_red) ... ok
+test_stale_evidence_to_amber (projects.integration.tests.test_pipeline.TestP1ToP3PipelineIntegration.test_stale_evidence_to_amber) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 0.006s
+
+OK
