@@ -1,0 +1,19 @@
+Timestamp: 2026-12-01T13:59:06+03:00
+Python Version: Python 3.12.3
+Command: python3 -m unittest projects.P2.tests.test_assurance -v
+Exit Code: 0
+
+test_p2_tst_001_boundary_derived_upstream_p1_pass_and_fail (projects.P2.tests.test_assurance.TestP2AssuranceEngine.test_p2_tst_001_boundary_derived_upstream_p1_pass_and_fail) ... ok
+test_p2_tst_001_negative_malformed_p1_results (projects.P2.tests.test_assurance.TestP2AssuranceEngine.test_p2_tst_001_negative_malformed_p1_results) ... ok
+test_p2_tst_001_positive_reads_valid_p1_result (projects.P2.tests.test_assurance.TestP2AssuranceEngine.test_p2_tst_001_positive_reads_valid_p1_result) ... ok
+test_p2_tst_002_negative_malformed_provenance_fails (projects.P2.tests.test_assurance.TestP2AssuranceEngine.test_p2_tst_002_negative_malformed_provenance_fails) ... ok
+test_p2_tst_002_positive_deduplicates_and_links_provenance (projects.P2.tests.test_assurance.TestP2AssuranceEngine.test_p2_tst_002_positive_deduplicates_and_links_provenance) ... ok
+test_p2_tst_003_output_contract_keys (projects.P2.tests.test_assurance.TestP2AssuranceEngine.test_p2_tst_003_output_contract_keys) ... ok
+test_p2_tst_003_unknown_missing_evidence_never_pass (projects.P2.tests.test_assurance.TestP2AssuranceEngine.test_p2_tst_003_unknown_missing_evidence_never_pass) ... ok
+test_p2_tst_003_upstream_p1_fail_beats_missing_evidence (projects.P2.tests.test_assurance.TestP2AssuranceEngine.test_p2_tst_003_upstream_p1_fail_beats_missing_evidence) ... ok
+test_p2_tst_003_upstream_p1_unknown_remains_unknown (projects.P2.tests.test_assurance.TestP2AssuranceEngine.test_p2_tst_003_upstream_p1_unknown_remains_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.002s
+
+OK
