@@ -1,0 +1,18 @@
+Timestamp: 2026-12-01T14:03:49+03:00
+Python Version: Python 3.12.3
+Command: python3 -m unittest projects.P3.tests.test_reporter -v
+Exit Code: 0
+
+test_p3_tst_001_negative_malformed_inputs_drive_red (projects.P3.tests.test_reporter.TestP3StatusReporter.test_p3_tst_001_negative_malformed_inputs_drive_red) ... ok
+test_p3_tst_001_positive_ingests_valid_records (projects.P3.tests.test_reporter.TestP3StatusReporter.test_p3_tst_001_positive_ingests_valid_records) ... ok
+test_p3_tst_002_flags_missing_inconsistent_and_stale (projects.P3.tests.test_reporter.TestP3StatusReporter.test_p3_tst_002_flags_missing_inconsistent_and_stale) ... ok
+test_p3_tst_003_amber_when_stale_only (projects.P3.tests.test_reporter.TestP3StatusReporter.test_p3_tst_003_amber_when_stale_only) ... ok
+test_p3_tst_003_green_when_all_pass_consistent_and_fresh (projects.P3.tests.test_reporter.TestP3StatusReporter.test_p3_tst_003_green_when_all_pass_consistent_and_fresh) ... ok
+test_p3_tst_003_output_contract_keys (projects.P3.tests.test_reporter.TestP3StatusReporter.test_p3_tst_003_output_contract_keys) ... ok
+test_p3_tst_003_red_for_boundary_fail_and_precedence_over_unknown_amber (projects.P3.tests.test_reporter.TestP3StatusReporter.test_p3_tst_003_red_for_boundary_fail_and_precedence_over_unknown_amber) ... ok
+test_p3_tst_003_unknown_for_empty_or_missing_evidence_beats_amber (projects.P3.tests.test_reporter.TestP3StatusReporter.test_p3_tst_003_unknown_for_empty_or_missing_evidence_beats_amber) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK
